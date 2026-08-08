@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sonamarg Travel Guide | Kashmir Traveller</title>
+
+  <meta name="description"
+    content="Explore Sonamarg with Kashmir Traveller. Discover beautiful mountains, valleys, snow experiences, hotels, sightseeing and custom Kashmir trips.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #173b32;
+      background: #f7faf7;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: #f4c95d;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #f4c95d;
+    }
+
+    .nav-button {
+      background: #e9b949;
+      color: #173b32;
+      padding: 10px 17px;
+      border-radius: 25px;
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      color: white;
+
+      background:
+        linear-gradient(rgba(5, 35, 28, .42), rgba(5, 35, 28, .64)),
+        url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=85")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      padding: 130px 6% 80px;
+    }
+
+    .eyebrow {
+      color: #f4c95d;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 75px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 19px;
+      color: #f1f5f3;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .primary {
+      background: #e9b949;
+      color: #173b32;
+    }
+
+    .secondary {
+      border: 1px solid white;
+      color: white;
+      background: rgba(255,255,255,.1);
+    }
+
+    section {
+      padding: 75px 6%;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .small {
+      color: #bd8b20;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 38px;
+      margin: 8px 0 12px;
+    }
+
+    .section-title p {
+      color: #65756e;
+    }
+
+    .intro {
+      max-width: 950px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .intro p {
+      color: #5e6e67;
+      font-size: 17px;
+    }
+
+    .highlights {
+      background: #edf5f0;
+    }
+
+    .grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .place {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(20,50,40,.08);
+    }
+
+    .place-image {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mountains {
+      background-image:
+        url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85");
+    }
+
+    .valley {
+      background-image:
+        url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=85");
+    }
+
+    .place-content {
+      padding: 23px;
+    }
+
+    .place-content h3 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .place-content p {
+      color: #687871;
+      font-size: 14px;
+    }
+
+    .experience-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .experience {
+      background: white;
+      border-radius: 18px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 7px 22px rgba(20,50,40,.07);
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .experience h3 {
+      margin-bottom: 7px;
+    }
+
+    .experience p {
+      color: #687871;
+      font-size: 14px;
+    }
+
+    .info {
+      background: #173b32;
+      color: white;
+    }
+
+    .info-grid {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .info-box {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 15px;
+    }
+
+    .info-box h3 {
+      color: #f4c95d;
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      color: #d5e2dc;
+      font-size: 14px;
+    }
+
+    .contact {
+      text-align: center;
+      background:
+        linear-gradient(rgba(8,43,34,.92), rgba(8,43,34,.95)),
+        url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+      color: white;
+    }
+
+    .contact h2 {
+      font-size: 42px;
+    }
+
+    .contact p {
+      max-width: 650px;
+      margin: 10px auto 25px;
+      color: #d8e5df;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    .phone {
+      background: #e9b949;
+      color: #173b32;
+    }
+
+    footer {
+      background: #0d2922;
+      color: #c8d5cf;
+      padding: 30px 6%;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 850px) {
+      nav {
+        display: none;
+      }
+
+      .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 5%;
+      }
+
+      .hero {
+        min-height: 80vh;
+      }
+
+      .hero-content {
+        padding: 120px 5% 60px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .grid,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 31px;
+      }
+
+      .contact h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="logo">
+      Kashmir<span>Traveller</span>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#places">Places</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#contact" class="nav-button">Plan Your Trip</a>
+    </nav>
+
+  </header>
+
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        Kashmir Traveller · Destination Guide
+      </div>
+
+      <h1>
+        Discover Sonamarg
+      </h1>
+
+      <p>
+        Explore breathtaking mountain scenery, peaceful valleys, snow-covered
+        landscapes and unforgettable Himalayan experiences in Sonamarg.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#contact" class="btn primary">
+          Plan a Sonamarg Trip
+        </a>
+
+        <a href="index.html" class="btn secondary">
+          Back to Home
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section>
+
+    <div class="intro">
+
+      <div class="small">
+        Welcome to Sonamarg
+      </div>
+
+      <h2>
+        The Meadow of Gold
+      </h2>
+
+      <p>
+        Sonamarg is surrounded by spectacular Himalayan peaks, green valleys
+        and beautiful mountain landscapes. It is an ideal destination for
+        travellers who enjoy nature, sightseeing, peaceful scenery and
+        mountain adventures.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section id="places" class="highlights">
+
+    <div class="section-title">
+
+      <div class="small">
+        Places to Explore
+      </div>
+
+      <h2>
+        Sonamarg Highlights
+      </h2>
+
+      <p>
+        Discover the mountain scenery and natural beauty around Sonamarg.
+      </p>
+
+    </div>
+
+
+    <div class="grid">
+
+      <div class="place">
+
+        <div class="place-image mountains"></div>
+
+        <div class="place-content">
+
+          <h3>
+            Himalayan Mountains
+          </h3>
+
+          <p>
+            Enjoy spectacular mountain views, fresh air and dramatic
+            Himalayan scenery surrounding Sonamarg.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="place">
+
+        <div class="place-image valley"></div>
+
+        <div class="place-content">
+
+          <h3>
+            Valleys & Nature
+          </h3>
+
+          <p>
+            Explore peaceful valleys, green landscapes and beautiful
+            natural surroundings during your Sonamarg visit.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section id="experiences">
+
+    <div class="section-title">
+
+      <div class="small">
+        Things to Do
+      </div>
+
+      <h2>
+        Experience Sonamarg
+      </h2>
+
+      <p>
+        Add memorable mountain and nature experiences to your Kashmir trip.
+      </p>
+
+    </div>
+
+
+    <div class="experience-grid">
+
+      <div class="experience">
+
+        <div class="icon">🏔️</div>
+
+        <h3>
+          Mountain Sightseeing
+        </h3>
+
+        <p>
+          Discover beautiful viewpoints and spectacular Himalayan scenery
+          around Sonamarg.
+        </p>
+
+      </div>
+
+
+      <div class="experience">
+
+        <div class="icon">❄️</div>
+
+        <h3>
+          Snow Experiences
+        </h3>
+
+        <p>
+          Enjoy the winter atmosphere and seasonal snow experiences when
+          conditions are suitable.
+        </p>
+
+      </div>
+
+
+      <div class="experience">
+
+        <div class="icon">🏨</div>
+
+        <h3>
+          Hotels & Stays
+        </h3>
+
+        <p>
+          Ask us about accommodation options for your Sonamarg visit and
+          wider Kashmir journey.
+        </p>
+
+      </div>
+
+
+      <div class="experience">
+
+        <div class="icon">🗺️</div>
+
+        <h3>
+          Custom Trips
+        </h3>
+
+        <p>
+          Tell us your travel dates, group size and interests and enquire
+          about a custom Kashmir itinerary.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="info">
+
+    <div class="section-title">
+
+      <div class="small">
+        Plan Your Visit
+      </div>
+
+      <h2 style="color:white;">
+        Sonamarg Travel Information
+      </h2>
+
+    </div>
+
+
+    <div class="info-grid">
+
+      <div class="info-box">
+
+        <h3>
+          🚕 Transport
+        </h3>
+
+        <p>
+          Ask us about transportation and sightseeing arrangements for
+          your Sonamarg trip.
+        </p>
+
+      </div>
+
+
+      <div class="info-box">
+
+        <h3>
+          🏨 Accommodation
+        </h3>
+
+        <p>
+          Enquire about hotels and stays suitable for your travel style
+          and Kashmir itinerary.
+        </p>
+
+      </div>
+
+
+      <div class="info-box">
+
+        <h3>
+          🗓️ Custom Planning
+        </h3>
+
+        <p>
+          Share your dates, group size and preferred destinations and
+          enquire about a custom Kashmir trip.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section id="contact" class="contact">
+
+    <h2>
+      Planning a Sonamarg Trip?
+    </h2>
+
+    <p>
+      Contact Kashmir Traveller for sightseeing, nature and snow experiences,
+      hotels and custom Kashmir trips.
+    </p>
+
+
+    <div class="contact-buttons">
+
+      <a
+        href="https://wa.me/919596218721?text=Hello%20Kashmir%20Traveller%2C%20I%20am%20interested%20in%20a%20Sonamarg%20trip."
+        class="btn whatsapp"
+        target="_blank">
+        💬 WhatsApp Us
+      </a>
+
+
+      <a
+        href="tel:+919596218721"
+        class="btn phone">
+        📞 Call Us
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+
+    <p>
+      © 2026 <strong>Kashmir Traveller</strong>
+      · Sonamarg Travel Guide
+    </p>
+
+  </footer>
+
+</body>
+</html>
