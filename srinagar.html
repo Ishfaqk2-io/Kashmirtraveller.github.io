@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Srinagar Travel Guide | Kashmir Traveller</title>
+
+  <meta
+    name="description"
+    content="Explore Srinagar with Kashmir Traveller. Discover Dal Lake, Shikara rides, houseboats, Mughal gardens and unforgettable sightseeing experiences."
+  >
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #173b32;
+      background: #f7faf7;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: #f4c95d;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #f4c95d;
+    }
+
+    .nav-button {
+      background: #e9b949;
+      color: #173b32;
+      padding: 10px 17px;
+      border-radius: 25px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(rgba(5, 35, 28, .48), rgba(5, 35, 28, .62)),
+        url("https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=2000&q=85")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      padding: 130px 6% 80px;
+    }
+
+    .eyebrow {
+      color: #f4c95d;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 75px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 19px;
+      color: #f1f5f3;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .primary {
+      background: #e9b949;
+      color: #173b32;
+    }
+
+    .secondary {
+      border: 1px solid white;
+      color: white;
+      background: rgba(255,255,255,.1);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 75px 6%;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .small {
+      color: #bd8b20;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 38px;
+      margin: 8px 0 12px;
+    }
+
+    .section-title p {
+      color: #65756e;
+    }
+
+    /* INTRO */
+
+    .intro {
+      max-width: 950px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .intro p {
+      color: #5e6e67;
+      font-size: 17px;
+    }
+
+    /* HIGHLIGHTS */
+
+    .highlights {
+      background: #edf5f0;
+    }
+
+    .grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .place {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(20,50,40,.08);
+    }
+
+    .place-image {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .dal {
+      background-image:
+        url("https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=85");
+    }
+
+    .garden {
+      background-image:
+        url("https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1000&q=85");
+    }
+
+    .place-content {
+      padding: 23px;
+    }
+
+    .place-content h3 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .place-content p {
+      color: #687871;
+      font-size: 14px;
+    }
+
+    /* EXPERIENCES */
+
+    .experience-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .experience {
+      background: white;
+      border-radius: 18px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 7px 22px rgba(20,50,40,.07);
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .experience h3 {
+      margin-bottom: 7px;
+    }
+
+    .experience p {
+      color: #687871;
+      font-size: 14px;
+    }
+
+    /* INFORMATION */
+
+    .info {
+      background: #173b32;
+      color: white;
+    }
+
+    .info-grid {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .info-box {
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 15px;
+    }
+
+    .info-box h3 {
+      color: #f4c95d;
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      color: #d5e2dc;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+      background:
+        linear-gradient(rgba(8,43,34,.92), rgba(8,43,34,.95)),
+        url("https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+      color: white;
+    }
+
+    .contact h2 {
+      font-size: 42px;
+    }
+
+    .contact p {
+      max-width: 650px;
+      margin: 10px auto 25px;
+      color: #d8e5df;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    .phone {
+      background: #e9b949;
+      color: #173b32;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0d2922;
+      color: #c8d5cf;
+      padding: 30px 6%;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+
+      nav {
+        display: none;
+      }
+
+      .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      section {
+        padding: 60px 5%;
+      }
+
+      .hero {
+        min-height: 80vh;
+      }
+
+      .hero-content {
+        padding: 120px 5% 60px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .grid,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 31px;
+      }
+
+      .contact h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="logo">
+      Kashmir<span>Traveller</span>
+    </div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#places">Places</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#contact" class="nav-button">Plan Your Trip</a>
+    </nav>
+
+  </header>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        Kashmir Traveller · Destination Guide
+      </div>
+
+      <h1>
+        Discover Srinagar
+      </h1>
+
+      <p>
+        Experience the beauty of Dal Lake, peaceful Shikara rides,
+        traditional houseboats, historic Mughal gardens and the unique
+        culture of Kashmir's beautiful capital.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#contact" class="btn primary">
+          Plan a Srinagar Trip
+        </a>
+
+        <a href="index.html" class="btn secondary">
+          Back to Home
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- INTRO -->
+
+  <section>
+
+    <div class="intro">
+
+      <div class="small">
+        Welcome to Srinagar
+      </div>
+
+      <h2>
+        The Heart of Kashmir
+      </h2>
+
+      <p>
+        Srinagar is famous for its beautiful lakes, gardens, traditional
+        houseboats, colourful markets and spectacular Himalayan surroundings.
+        Whether you're looking for a relaxing holiday, a family trip,
+        sightseeing adventure or a custom Kashmir experience, Srinagar is
+        a wonderful place to begin your journey.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- PLACES -->
+
+  <section id="places" class="highlights">
+
+    <div class="section-title">
+
+      <div class="small">
+        Places to Explore
+      </div>
+
+      <h2>
+        Srinagar Highlights
+      </h2>
+
+      <p>
+        Discover some of the experiences and attractions that make Srinagar special.
+      </p>
+
+    </div>
+
+
+    <div class="grid">
+
+      <div class="place">
+
+        <div class="place-image dal"></div>
+
+        <div class="place-content">
+
+          <h3>
+            Dal Lake
+          </h3>
+
+          <p>
+            Enjoy the iconic scenery of Dal Lake, surrounded by mountains,
+            houseboats and traditional Shikaras.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="place">
+
+        <div class="place-image garden"></div>
+
+        <div class="place-content">
+
+          <h3>
+            Mughal Gardens
+          </h3>
+
+          <p>
+            Explore Srinagar's beautiful historic gardens and enjoy peaceful
+            walks surrounded by flowers, fountains and mountain views.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EXPERIENCES -->
+
+  <section id="experiences">
+
+    <div class="section-title">
+
+      <div class="small">
+        Things to Do
+      </div>
+
+      <h2>
+        Experience Srinagar
+      </h2>
+
+      <p>
+        Add memorable experiences to your Kashmir journey.
+      </p>
+
+    </div>
+
+
+    <div class="experience-grid">
+
+      <div class="experience">
+
+        <div class="icon">🛶</div>
+
+        <h3>
+          Shikara Rides
+        </h3>
+
+        <p>
+          Enjoy a relaxing ride across Dal Lake and experience one of
+          Kashmir's most iconic activities.
+        </p>
+
+      </div>
+
+
+      <div class="experience">
+
+        <div class="icon">🏠</div>
+
+        <h3>
+          Houseboat Stays
+        </h3>
+
+        <p>
+          Experience traditional Kashmiri hospitality with a memorable
+          stay on a houseboat.
+        </p>
+
+      </div>
+
+
+      <div class="experience">
+
+        <div class="icon">📸</div>
+
+        <h3>
+          Sightseeing Tours
+        </h3>
+
+        <p>
+          Explore Srinagar's lakes, gardens, markets and cultural attractions
+          with a planned sightseeing trip.
+        </p>
+
+      </div>
+
+
+      <div class="experience">
+
+        <div class="icon">🗺️</div>
+
+        <h3>
+          Custom Trips
+        </h3>
+
+        <p>
+          Tell us what you want to see and we can help you plan a custom
+          Kashmir itinerary.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- TRAVEL INFO -->
+
+  <section class="info">
+
+    <div class="section-title">
+
+      <div class="small">
+        Plan Your Visit
+      </div>
+
+      <h2 style="color:white;">
+        Srinagar Travel Information
+      </h2>
+
+    </div>
+
+
+    <div class="info-grid">
+
+      <div class="info-box">
+
+        <h3>
+          📍 Getting Around
+        </h3>
+
+        <p>
+          Ask us about sightseeing taxis, airport transfers and transportation
+          for your Kashmir journey.
+        </p>
+
+      </div>
+
+
+      <div class="info-box">
+
+        <h3>
+          🏨 Where to Stay
+        </h3>
+
+        <p>
+          Choose from hotels, resorts, guesthouses and traditional houseboat
+          stays depending on your travel style.
+        </p>
+
+      </div>
+
+
+      <div class="info-box">
+
+        <h3>
+          🗓️ Custom Planning
+        </h3>
+
+        <p>
+          Tell us your dates, group size and places you want to visit and
+          enquire about a custom Kashmir trip.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="contact">
+
+    <h2>
+      Planning a Srinagar Trip?
+    </h2>
+
+    <p>
+      Contact Kashmir Traveller for sightseeing tours, Shikara rides,
+      houseboat stays or a custom Kashmir trip.
+    </p>
+
+
+    <div class="contact-buttons">
+
+      <a
+        href="https://wa.me/919596218721?text=Hello%20Kashmir%20Traveller%2C%20I%20am%20interested%20in%20a%20Srinagar%20trip."
+        class="btn whatsapp"
+        target="_blank">
+        💬 WhatsApp Us
+      </a>
+
+
+      <a
+        href="tel:+919596218721"
+        class="btn phone">
+        📞 Call Us
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 <strong>Kashmir Traveller</strong>
+      · Srinagar Travel Guide
+    </p>
+
+  </footer>
+
+</body>
+</html>
