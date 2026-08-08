@@ -1,97 +1,833 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Kashmir Travel Guide</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f5f5f5;
-            color: #333;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        header {
-            background: #2e7d32;
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-        }
+  <title>Kashmir Traveller | Discover Paradise</title>
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-            padding: 30px 20px;
-        }
+  <meta name="description" content="Discover Kashmir with Kashmir Traveller. Explore Srinagar, Gulmarg, Pahalgam and Sonamarg, find stays, tours, transport and unforgettable local experiences.">
 
-        .card {
-            background: white;
-            padding: 25px;
-            margin: 20px 0;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        .button {
-            display: inline-block;
-            background: #ff9800;
-            color: white;
-            padding: 12px 20px;
-            text-decoration: none;
-            border-radius: 6px;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #222;
-            color: white;
-        }
-    </style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #173b32;
+      background: #f7faf7;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .logo span {
+      color: #f4c95d;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #f4c95d;
+    }
+
+    .nav-button {
+      background: #e9b949;
+      color: #173b32;
+      padding: 10px 17px;
+      border-radius: 25px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(rgba(5, 35, 28, .48), rgba(5, 35, 28, .58)),
+        url("https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=2000&q=85")
+        center/cover;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 130px 6% 80px;
+    }
+
+    .eyebrow {
+      color: #f4c95d;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 82px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 19px;
+      color: #f1f5f3;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: #e9b949;
+      color: #173b32;
+    }
+
+    .btn-secondary {
+      border: 1px solid white;
+      color: white;
+      background: rgba(255,255,255,.1);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 80px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .section-title .small {
+      color: #bd8b20;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin: 8px 0 12px;
+      color: #173b32;
+    }
+
+    .section-title p {
+      color: #65756e;
+    }
+
+    /* DESTINATIONS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(20,50,40,.08);
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(20,50,40,.14);
+    }
+
+    .card-image {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .srinagar {
+      background-image: url("https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .gulmarg {
+      background-image: url("https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .pahalgam {
+      background-image: url("https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .sonamarg {
+      background-image: url("https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 7px;
+      font-size: 22px;
+    }
+
+    .card-content p {
+      color: #687871;
+      font-size: 14px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: #edf5f0;
+    }
+
+    .service-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .service {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .service-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .service h3 {
+      margin-bottom: 8px;
+    }
+
+    .service p {
+      font-size: 14px;
+      color: #687871;
+    }
+
+    /* TOURS */
+
+    .tour-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .tour {
+      border: 1px solid #dce8e0;
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+    }
+
+    .tour h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .tour .days {
+      color: #b8871d;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .tour ul {
+      padding-left: 18px;
+      color: #61716a;
+      margin-bottom: 20px;
+    }
+
+    /* EXPERIENCES */
+
+    .experience-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .experience {
+      background: #173b32;
+      color: white;
+      padding: 28px;
+      border-radius: 18px;
+    }
+
+    .experience h3 {
+      margin: 10px 0 7px;
+    }
+
+    .experience p {
+      color: #d4e1db;
+      font-size: 14px;
+    }
+
+    /* GALLERY */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .gallery div {
+      height: 220px;
+      border-radius: 14px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .gallery-1 {
+      background-image: url("https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .gallery-2 {
+      background-image: url("https://images.unsplash.com/photo-1623052566492-9f5f6e9c6e4c?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .gallery-3 {
+      background-image: url("https://images.unsplash.com/photo-1588096344356-2a2b9f2f5b54?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .gallery-4 {
+      background-image: url("https://images.unsplash.com/photo-1588416936097-41850ab3d86d?auto=format&fit=crop&w=900&q=80");
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background:
+        linear-gradient(rgba(12,48,38,.92), rgba(12,48,38,.95)),
+        url("https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .contact p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: #d8e5df;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .whatsapp {
+      background: #25D366;
+      color: white;
+    }
+
+    .phone {
+      background: #e9b949;
+      color: #173b32;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0d2922;
+      color: #c8d5cf;
+      padding: 30px 6%;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .cards,
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tour-grid,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 5%;
+      }
+
+      .hero {
+        min-height: 85vh;
+      }
+
+      .hero-content {
+        padding: 120px 5% 60px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .cards,
+      .service-grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery div {
+        height: 250px;
+      }
+
+      .section-title h2,
+      .contact h2 {
+        font-size: 31px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-    <h1>Welcome to Kashmir</h1>
-    <p>Your Guide to Exploring Paradise</p>
-</header>
+  <header>
+    <div class="logo">Kashmir<span>Traveller</span></div>
 
-<div class="container">
+    <nav>
+      <a href="#destinations">Destinations</a>
+      <a href="#stays">Stays</a>
+      <a href="#tours">Tours</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#contact" class="nav-button">Plan Your Trip</a>
+    </nav>
+  </header>
 
-    <div class="card">
-        <h2>Discover Kashmir</h2>
-        <p>
-            Explore beautiful destinations, unforgettable experiences,
-            local attractions and exciting things to do in Kashmir.
-        </p>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Welcome to Kashmir</div>
+
+      <h1>Discover the Magic of Paradise</h1>
+
+      <p>
+        Explore breathtaking valleys, peaceful lakes, snow-covered mountains,
+        unforgettable experiences and the warm hospitality of Kashmir.
+      </p>
+
+      <div class="buttons">
+        <a href="#destinations" class="btn btn-primary">
+          Explore Kashmir
+        </a>
+
+        <a href="#contact" class="btn btn-secondary">
+          Plan Your Trip
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DESTINATIONS -->
+
+  <section id="destinations">
+
+    <div class="section-title">
+      <div class="small">Explore Kashmir</div>
+      <h2>Popular Destinations</h2>
+      <p>
+        Discover some of the most beautiful places to visit in Kashmir.
+      </p>
     </div>
 
-    <div class="card">
-        <h2>Things to Do</h2>
-        <p>
-            Discover tours, activities and experiences for your next
-            Kashmir adventure.
-        </p>
+    <div class="cards">
 
-        <a href="#" class="button">Explore Activities</a>
+      <div class="card">
+        <div class="card-image srinagar"></div>
+        <div class="card-content">
+          <h3>Srinagar</h3>
+          <p>
+            Experience Dal Lake, beautiful gardens, houseboats and the charm
+            of Kashmir's capital.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image gulmarg"></div>
+        <div class="card-content">
+          <h3>Gulmarg</h3>
+          <p>
+            Enjoy mountain views, snow, skiing and unforgettable adventures
+            in the Himalayas.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image pahalgam"></div>
+        <div class="card-content">
+          <h3>Pahalgam</h3>
+          <p>
+            Discover green valleys, rivers, forests and peaceful mountain
+            landscapes.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-image sonamarg"></div>
+        <div class="card-content">
+          <h3>Sonamarg</h3>
+          <p>
+            Explore spectacular alpine scenery, mountain trails and the
+            gateway to high-altitude adventures.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- STAYS / SERVICES -->
+
+  <section id="stays" class="services">
+
+    <div class="section-title">
+      <div class="small">Travel Made Easy</div>
+      <h2>Everything You Need</h2>
+      <p>
+        Make your Kashmir journey comfortable, convenient and memorable.
+      </p>
     </div>
 
-    <div class="card">
-        <h2>Popular Destinations</h2>
+    <div class="service-grid">
+
+      <div class="service">
+        <div class="service-icon">🏨</div>
+        <h3>Hotels & Stays</h3>
+        <p>
+          Discover hotels, resorts, houseboats and comfortable places to stay.
+        </p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">🚕</div>
+        <h3>Taxi & Transport</h3>
+        <p>
+          Get help planning airport transfers, sightseeing and intercity travel.
+        </p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">🗺️</div>
+        <h3>Tour Packages</h3>
+        <p>
+          Choose from flexible Kashmir itineraries or ask us for a custom trip.
+        </p>
+      </div>
+
+      <div class="service">
+        <div class="service-icon">📞</div>
+        <h3>Trip Assistance</h3>
+        <p>
+          Contact us for help planning your Kashmir adventure.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- TOURS -->
+
+  <section id="tours">
+
+    <div class="section-title">
+      <div class="small">Plan Your Journey</div>
+      <h2>Popular Kashmir Tours</h2>
+      <p>
+        Sample itineraries to help you start planning your trip.
+      </p>
+    </div>
+
+    <div class="tour-grid">
+
+      <div class="tour">
+        <h3>Kashmir Highlights</h3>
+        <div class="days">4 Days / 3 Nights</div>
+
         <ul>
-            <li>Srinagar</li>
-            <li>Gulmarg</li>
-            <li>Pahalgam</li>
-            <li>Sonamarg</li>
+          <li>Srinagar</li>
+          <li>Gulmarg</li>
+          <li>Pahalgam</li>
+          <li>Local sightseeing</li>
         </ul>
+
+        <a href="#contact" class="btn btn-primary">
+          Enquire Now
+        </a>
+      </div>
+
+      <div class="tour">
+        <h3>Classic Kashmir</h3>
+        <div class="days">5 Days / 4 Nights</div>
+
+        <ul>
+          <li>Srinagar</li>
+          <li>Gulmarg</li>
+          <li>Pahalgam</li>
+          <li>Sonamarg</li>
+        </ul>
+
+        <a href="#contact" class="btn btn-primary">
+          Enquire Now
+        </a>
+      </div>
+
+      <div class="tour">
+        <h3>Complete Kashmir</h3>
+        <div class="days">6 Days / 5 Nights</div>
+
+        <ul>
+          <li>Srinagar</li>
+          <li>Gulmarg</li>
+          <li>Pahalgam</li>
+          <li>Sonamarg</li>
+          <li>Custom experiences</li>
+        </ul>
+
+        <a href="#contact" class="btn btn-primary">
+          Enquire Now
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- EXPERIENCES -->
+
+  <section id="experiences" class="services">
+
+    <div class="section-title">
+      <div class="small">Experience Kashmir</div>
+      <h2>More Than a Holiday</h2>
+      <p>
+        Experience the culture, food and natural beauty that make Kashmir special.
+      </p>
     </div>
 
-</div>
+    <div class="experience-grid">
 
-<footer>
-    <p>© 2026 Kashmir Travel Guide</p>
-</footer>
+      <div class="experience">
+        <div>🛶</div>
+        <h3>Shikara Rides</h3>
+        <p>
+          Enjoy a peaceful ride across the beautiful waters of Dal Lake.
+        </p>
+      </div>
+
+      <div class="experience">
+        <div>🍽️</div>
+        <h3>Kashmiri Food</h3>
+        <p>
+          Discover traditional Kashmiri flavours, Wazwan and aromatic Kahwa.
+        </p>
+      </div>
+
+      <div class="experience">
+        <div>🏔️</div>
+        <h3>Mountain Adventures</h3>
+        <p>
+          Explore valleys, forests, snow and breathtaking Himalayan landscapes.
+        </p>
+      </div>
+
+      <div class="experience">
+        <div>🛍️</div>
+        <h3>Local Markets</h3>
+        <p>
+          Discover Kashmiri handicrafts, traditional products and local shopping.
+        </p>
+      </div>
+
+      <div class="experience">
+        <div>🌿</div>
+        <h3>Mughal Gardens</h3>
+        <p>
+          Walk through beautiful historic gardens surrounded by mountain scenery.
+        </p>
+      </div>
+
+      <div class="experience">
+        <div>📸</div>
+        <h3>Photography</h3>
+        <p>
+          Capture unforgettable landscapes, lakes, mountains and local life.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- GALLERY -->
+
+  <section>
+
+    <div class="section-title">
+      <div class="small">See Kashmir</div>
+      <h2>Photo Gallery</h2>
+      <p>
+        A glimpse of the landscapes waiting for you.
+      </p>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-1"></div>
+      <div class="gallery-2"></div>
+      <div class="gallery-3"></div>
+      <div class="gallery-4"></div>
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="contact">
+
+    <h2>Ready to Explore Kashmir?</h2>
+
+    <p>
+      Tell us about your travel plans and we'll help you start planning
+      your Kashmir trip.
+    </p>
+
+    <div class="contact-buttons">
+
+      <!-- Replace the number below with your WhatsApp number -->
+      <a
+        href="https://wa.me/91XXXXXXXXXX"
+        class="btn whatsapp"
+        target="_blank">
+        💬 WhatsApp Us
+      </a>
+
+      <!-- Replace the number below with your phone number -->
+      <a
+        href="tel:+91XXXXXXXXXX"
+        class="btn phone">
+        📞 Call Us
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>
+      © 2026 <strong>Kashmir Traveller</strong> · Your Guide to Exploring Kashmir
+    </p>
+  </footer>
 
 </body>
 </html>
