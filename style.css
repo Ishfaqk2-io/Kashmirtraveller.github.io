@@ -1,1 +1,536 @@
-CSS
+</> CSS
+/* ========================================
+   DISCOVER KASHMIR - MAIN STYLESHEET
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #26332d;
+  background: #f8f6f0;
+  line-height: 1.6;
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #e7c873;
+}
+
+.nav-button {
+  background: #c99b3b;
+  padding: 11px 18px;
+  border-radius: 25px;
+}
+
+.nav-button:hover {
+  background: #b3862e;
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 20px 80px;
+
+  background:
+    linear-gradient(
+      rgba(15, 42, 35, 0.65),
+      rgba(15, 42, 35, 0.65)
+    ),
+    url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.hero > div {
+  max-width: 850px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  font-size: 18px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: #c99b3b;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #a97c27;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 2px solid white;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: #26332d;
+}
+
+/* ========================================
+   SECTIONS
+   ======================================== */
+
+section {
+  padding: 90px 6%;
+}
+
+.section-title {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.section-title .small {
+  color: #b3862e;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.section-title h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  color: #193d32;
+  margin-bottom: 12px;
+}
+
+.section-title p {
+  color: #68746f;
+}
+
+/* ========================================
+   DESTINATION CARDS
+   ======================================== */
+
+.cards {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  min-height: 280px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #193d32;
+  color: white;
+  padding: 25px;
+  display: flex;
+  align-items: flex-end;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* ========================================
+   SERVICES
+   ======================================== */
+
+.service-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service {
+  background: white;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+  transition: 0.3s;
+}
+
+.service:hover {
+  transform: translateY(-6px);
+}
+
+.service-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.service h3 {
+  color: #193d32;
+  margin-bottom: 10px;
+}
+
+.service p {
+  color: #68746f;
+}
+
+/* ========================================
+   TOURS
+   ======================================== */
+
+.tour-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.tour {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.tour h3 {
+  color: #193d32;
+  font-size: 23px;
+}
+
+.days {
+  color: #b3862e;
+  font-weight: bold;
+  margin: 8px 0 18px;
+}
+
+.tour ul {
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+
+.tour li {
+  margin-bottom: 7px;
+}
+
+/* ========================================
+   EXPERIENCES
+   ======================================== */
+
+.experience-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.experience {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.experience:hover {
+  transform: translateY(-6px);
+}
+
+.experience > div {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.experience h3 {
+  color: #193d32;
+  margin-bottom: 8px;
+}
+
+/* ========================================
+   GALLERY
+   ======================================== */
+
+.gallery {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 15px;
+}
+
+.gallery div {
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+}
+
+.gallery-1 {
+  grid-row: span 2;
+  background-image: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85");
+}
+
+.gallery-2 {
+  background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85");
+}
+
+.gallery-3 {
+  background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85");
+}
+
+.gallery-4 {
+  background-image: url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=85");
+}
+
+/* ========================================
+   CONTACT
+   ======================================== */
+
+#contact {
+  background: #193d32;
+  color: white;
+  text-align: center;
+}
+
+#contact .section-title h2,
+#contact h2 {
+  color: white;
+}
+
+#contact p {
+  color: #d8e1dc;
+}
+
+.contact-buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.whatsapp {
+  background: #25d366;
+  color: white;
+}
+
+.phone {
+  background: #c99b3b;
+  color: white;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer {
+  background: #102820;
+  color: white;
+  padding: 60px 6% 20px;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-content h3 {
+  margin-bottom: 15px;
+  color: #e7c873;
+}
+
+.footer-content p {
+  color: #b9c5bf;
+}
+
+.footer-content a {
+  display: block;
+  color: #b9c5bf;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.footer-content a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  text-align: center;
+  color: #8f9e97;
+}
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 800px) {
+
+  header {
+    padding: 18px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 5%;
+    right: 5%;
+    background: #193d32;
+    padding: 20px;
+    border-radius: 12px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 80vh;
+  }
+
+  .cards,
+  .service-grid,
+  .tour-grid,
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 65px 5%;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 180px 180px 180px;
+  }
+
+  .gallery-1 {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 500px) {
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 200px);
+  }
+
+  .gallery-1 {
+    grid-column: auto;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
