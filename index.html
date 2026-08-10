@@ -536,12 +536,14 @@ color: #f4c95d;
     <div class="logo">Kashmir<span>Traveller</span></div>
 
     <nav>
-      <a href="#destinations">Destinations</a>
-      <a href="#stays">Stays</a>
-      <a href="#tours">Tours</a>
-      <a href="#experiences">Experiences</a>
-      <a href="#contact" class="nav-button">Plan Your Trip</a>
-    </nav><button class="menu-toggle" onclick="toggleMenu()">
+  <a href="#destinations">Destinations</a>
+  <a href="#stays">Stays</a>
+  <a href="#tours">Tours</a>
+  <a href="#experiences">Experiences</a>
+  <a href="#contact" class="nav-button">Plan Your Trip</a>
+</nav>
+
+<button class="menu-toggle" onclick="toggleMenu()">
   ☰
 </button>
 
@@ -904,7 +906,49 @@ color: #f4c95d;
        <a
     href="tel:+919596218721"
     class="btn phone">
-    📞 Call Us
+    📞 Call Us  </a>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="footer-content">
+
+    <div>
+      <h3>Discover Kashmir</h3>
+      <p>
+        Explore the beauty, culture and unforgettable experiences
+        of Kashmir.
+      </p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+
+      <a href="#destinations">Destinations</a>
+      <a href="#stays">Stays</a>
+      <a href="#tours">Tours</a>
+      <a href="#experiences">Experiences</a>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+
+      <p>📞 +91 95962 18721</p>
+      <p>📍 Kashmir, India</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Discover Kashmir. All Rights Reserved.</p>
+  </div>
+
+</footer>
   </a>
 
   </div>
@@ -918,7 +962,18 @@ color: #f4c95d;
     </p>
   </footer>
 
-</body><script>
+<script>
+
+function toggleMenu() {
+  const nav = document.querySelector("nav");
+
+  nav.classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html></body><script>
   function toggleMenu() {
     const menu = document.getElementById("mobileMenu");
     menu.classList.toggle("active");
