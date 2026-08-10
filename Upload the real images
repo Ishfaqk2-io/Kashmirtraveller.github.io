@@ -1,0 +1,18 @@
+Kashmirtraveller.github.io/
+│
+├── index.html
+├── srinagar.html
+├── gulmarg.html
+├── pahalgam.html
+├── sonamarg.html
+└── images/
+    ├── hero.jpg
+    ├── srinagar.jpg
+    ├── gulmarg.jpg
+    ├── pahalgam.jpg
+    ├── sonamarg.jpg
+    ├── gallery1.jpg
+    ├── gallery2.jpg
+    ├── gallery3.jpg
+    ├── gallery4.jpg
+    └── ...
